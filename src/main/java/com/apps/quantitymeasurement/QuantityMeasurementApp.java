@@ -4,7 +4,9 @@ public class QuantityMeasurementApp {
 
     public enum LengthUnit {
         FEET(12.0),
-        INCHES(1.0);
+        INCHES(1.0),
+        YARDS(36.0),         // 1 Yard = 3 Feet = 36 Inches
+        CENTIMETERS(0.393701); // 1 Cm = 0.393701 Inches
 
         private final double conversionFactor;
 
@@ -35,18 +37,13 @@ public class QuantityMeasurementApp {
             if (this == obj) return true;
             if (obj == null || getClass() != obj.getClass()) return false;
             Length that = (Length) obj;
-            return Double.compare(that.convertToBaseUnit(), this.convertToBaseUnit()) == 0;
+
+            // Using a small epsilon for floating point comparison due to CM decimals
+            return Math.abs(that.convertToBaseUnit() - this.convertToBaseUnit()) < 0.00001;
         }
     }
 
-    public static void demonstrateFeetInchesComparison() {
-        Length feet = new Length(1.0, LengthUnit.FEET);
-        Length inches = new Length(12.0, LengthUnit.INCHES);
-        System.out.println("Input: 1.0 ft and 12.0 inch");
-        System.out.println("Output: Equal (" + feet.equals(inches) + ")");
-    }
-
     public static void main(String[] args) {
-        demonstrateFeetInchesComparison();
+        System.out.println("UC4 Extended Unit Support Loaded.");
     }
 }
