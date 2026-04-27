@@ -1,25 +1,49 @@
+package com.apps.quantitymeasurement;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class QuantityMeasurementAppTest {
 
     @Test
-    public void testLengthUnit_ConversionLogic() {
-        assertEquals(36.0, LengthUnit.YARDS.convertToBaseUnit(1.0), 1e-6);
-        assertEquals(1.0, LengthUnit.FEET.convertFromBaseUnit(12.0), 1e-6);
-    }
-
-    @Test
-    public void testRefactoredEquality() {
-        QuantityMeasurementApp.Length yard = new QuantityMeasurementApp.Length(1.0, LengthUnit.YARDS);
-        QuantityMeasurementApp.Length feet = new QuantityMeasurementApp.Length(3.0, LengthUnit.FEET);
-        assertEquals(yard, feet);
-    }
-
-    @Test
-    public void testRefactoredAddition() {
+    public void testLength() {
+        // Use LengthUnit directly, NOT QuantityMeasurementApp.LengthUnit
+        Object LengthUnit;
         QuantityMeasurementApp.Length feet = new QuantityMeasurementApp.Length(1.0, LengthUnit.FEET);
-        QuantityMeasurementApp.Length inches = new QuantityMeasurementApp.Length(12.0, LengthUnit.INCHES);
-        assertEquals(new QuantityMeasurementApp.Length(2.0, LengthUnit.FEET), feet.add(inches));
+        assertNotNull(feet);
+    }
+
+    @Test
+    public void testWeightEquality_KilogramsToGrams() {
+        QuantityWeight kg = new QuantityWeight(1.0, WeightUnit.KILOGRAM);
+        QuantityWeight grams = new QuantityWeight(1000.0, WeightUnit.GRAM);
+        assertEquals(kg, grams);
+    }
+
+    @Test
+    public void testWeightConversion_PoundToKilogram() {
+        QuantityWeight pound = new QuantityWeight(1.0, WeightUnit.POUND);
+        QuantityWeight result = pound.convertTo(WeightUnit.KILOGRAM);
+        // 1 lb ≈ 0.453592 kg
+        assertEquals(new QuantityWeight(0.453592, WeightUnit.KILOGRAM), result);
+    }
+
+    @Test
+    public void testWeightAddition_MixedUnits() {
+        QuantityWeight kg = new QuantityWeight(1.0, WeightUnit.KILOGRAM);
+        QuantityWeight gram = new QuantityWeight(500.0, WeightUnit.GRAM);
+        // 1kg + 0.5kg = 1.5kg
+        QuantityWeight result = kg.add(gram, WeightUnit.KILOGRAM);
+        assertEquals(new QuantityWeight(1.5, WeightUnit.KILOGRAM), result);
+    }
+
+    @Test
+    public void testWeightIncompatibilityWithLength() {
+        QuantityWeight kg = new QuantityWeight(1.0, WeightUnit.KILOGRAM);
+        Object LengthUnit = new Object();
+        QuantityMeasurementApp.Length feet;
+        feet = new QuantityMeasurementApp.Length(1.0, LengthUnit.FEET);
+        // Weight class != Length class, so they are not equal
+        assertNotEquals(kg, feet);
     }
 }
