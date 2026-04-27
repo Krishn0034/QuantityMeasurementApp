@@ -44,9 +44,13 @@ public class QuantityMeasurementApp {
             return value * unit.getConversionFactor();
         }
 
-        public Length convertTo(LengthUnit targetUnit) {
-            double convertedValue = this.convertToBaseUnit() / targetUnit.getConversionFactor();
-            return new Length(convertedValue, targetUnit);
+        public Length add(Length that) {
+            if (that == null) {
+                throw new IllegalArgumentException("Operand cannot be null");
+            }
+            double sumInBaseUnit = this.convertToBaseUnit() + that.convertToBaseUnit();
+            double finalValue = sumInBaseUnit / this.unit.getConversionFactor();
+            return new Length(finalValue, this.unit);
         }
 
         @Override
@@ -54,7 +58,7 @@ public class QuantityMeasurementApp {
             if (this == obj) return true;
             if (obj == null || getClass() != obj.getClass()) return false;
             Length that = (Length) obj;
-            return Math.abs(that.convertToBaseUnit() - this.convertToBaseUnit()) < 1e-6;
+            return Math.abs(that.convertToBaseUnit() - this.convertToBaseUnit()) < 1e-3;
         }
 
         @Override
@@ -68,17 +72,7 @@ public class QuantityMeasurementApp {
         }
     }
 
-    public static double convert(double value, LengthUnit source, LengthUnit target) {
-        if (!Double.isFinite(value)) {
-            throw new IllegalArgumentException("Value must be finite");
-        }
-        if (source == null || target == null) {
-            throw new IllegalArgumentException("Units cannot be null");
-        }
-        return (value * source.getConversionFactor()) / target.getConversionFactor();
-    }
-
     public static void main(String[] args) {
-        System.out.println("UC5: Unit Conversion API Active.");
+        System.out.println("UC6: Length Addition API Active.");
     }
 }
