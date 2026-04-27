@@ -5,41 +5,49 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class QuantityMeasurementAppTest {
 
-    // Test for Equality (UC1 - Main Flow)
+    // --- FEET TESTS (UC1) ---
     @Test
-    public void testFeetEquality_WhenGivenSameValue_ShouldReturnTrue() {
+    public void testFeetEquality_SameValue() {
         QuantityMeasurementApp.Feet feet1 = new QuantityMeasurementApp.Feet(1.0);
         QuantityMeasurementApp.Feet feet2 = new QuantityMeasurementApp.Feet(1.0);
         assertEquals(feet1, feet2);
     }
 
-    // Test for Inequality
     @Test
-    public void testFeetEquality_WhenGivenDifferentValue_ShouldReturnFalse() {
-        QuantityMeasurementApp.Feet feet1 = new QuantityMeasurementApp.Feet(1.0);
-        QuantityMeasurementApp.Feet feet2 = new QuantityMeasurementApp.Feet(2.0);
-        assertNotEquals(feet1, feet2);
+    public void testFeetEquality_DifferentValue() {
+        assertNotEquals(new QuantityMeasurementApp.Feet(1.0), new QuantityMeasurementApp.Feet(2.0));
     }
 
-    // Test for Null Comparison (Ensures no NullPointerException)
+    // --- INCHES TESTS (UC2) ---
     @Test
-    public void testFeetEquality_WhenComparedWithNull_ShouldReturnFalse() {
-        QuantityMeasurementApp.Feet feet1 = new QuantityMeasurementApp.Feet(1.0);
-        assertNotEquals(null, feet1);
+    public void testInchesEquality_SameValue() {
+        QuantityMeasurementApp.Inches inch1 = new QuantityMeasurementApp.Inches(1.0);
+        QuantityMeasurementApp.Inches inch2 = new QuantityMeasurementApp.Inches(1.0);
+        assertEquals(inch1, inch2);
     }
 
-    // Test for Type Safety (Comparing Feet with a String)
     @Test
-    public void testFeetEquality_WhenComparedWithDifferentType_ShouldReturnFalse() {
-        QuantityMeasurementApp.Feet feet1 = new QuantityMeasurementApp.Feet(1.0);
-        String notAFoot = "1.0";
-        assertNotEquals(feet1, notAFoot);
+    public void testInchesEquality_DifferentValue() {
+        QuantityMeasurementApp.Inches inch1 = new QuantityMeasurementApp.Inches(1.0);
+        QuantityMeasurementApp.Inches inch2 = new QuantityMeasurementApp.Inches(2.0);
+        assertNotEquals(inch1, inch2);
     }
 
-    // Test for Same Reference (Reflexive property)
     @Test
-    public void testFeetEquality_WhenComparedWithSameReference_ShouldReturnTrue() {
-        QuantityMeasurementApp.Feet feet1 = new QuantityMeasurementApp.Feet(1.0);
-        assertEquals(feet1, feet1);
+    public void testInchesEquality_NullComparison() {
+        assertNotEquals(null, new QuantityMeasurementApp.Inches(1.0));
+    }
+
+    @Test
+    public void testInchesEquality_DifferentClass() {
+        QuantityMeasurementApp.Inches inch = new QuantityMeasurementApp.Inches(1.0);
+        QuantityMeasurementApp.Feet foot = new QuantityMeasurementApp.Feet(1.0);
+        assertNotEquals(inch, foot);
+    }
+
+    @Test
+    public void testInchesEquality_SameReference() {
+        QuantityMeasurementApp.Inches inch = new QuantityMeasurementApp.Inches(1.0);
+        assertEquals(inch, inch);
     }
 }
