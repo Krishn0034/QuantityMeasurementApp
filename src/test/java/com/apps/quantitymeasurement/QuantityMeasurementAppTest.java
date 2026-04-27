@@ -4,52 +4,49 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class QuantityMeasurementAppTest {
+    private final double delta = 1e-6;
 
-    // --- YARD TESTS ---
     @Test
-    public void testEquality_YardToYard_SameValue() {
-        QuantityMeasurementApp.Length yard1 = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.YARDS);
-        QuantityMeasurementApp.Length yard2 = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.YARDS);
-        assertEquals(yard1, yard2);
+    public void testConversion_FeetToInches() {
+        double result = QuantityMeasurementApp.convert(1.0, QuantityMeasurementApp.LengthUnit.FEET, QuantityMeasurementApp.LengthUnit.INCHES);
+        assertEquals(12.0, result, delta);
     }
 
     @Test
-    public void testEquality_YardToFeet_EquivalentValue() {
-        QuantityMeasurementApp.Length yard = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.YARDS);
-        QuantityMeasurementApp.Length feet = new QuantityMeasurementApp.Length(3.0, QuantityMeasurementApp.LengthUnit.FEET);
-        assertEquals(yard, feet);
+    public void testConversion_InchesToFeet() {
+        double result = QuantityMeasurementApp.convert(24.0, QuantityMeasurementApp.LengthUnit.INCHES, QuantityMeasurementApp.LengthUnit.FEET);
+        assertEquals(2.0, result, delta);
     }
 
     @Test
-    public void testEquality_YardToInches_EquivalentValue() {
-        QuantityMeasurementApp.Length yard = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.YARDS);
-        QuantityMeasurementApp.Length inch = new QuantityMeasurementApp.Length(36.0, QuantityMeasurementApp.LengthUnit.INCHES);
-        assertEquals(yard, inch);
-    }
-
-    // --- CENTIMETER TESTS ---
-    @Test
-    public void testEquality_CmToCm_SameValue() {
-        QuantityMeasurementApp.Length cm1 = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.CENTIMETERS);
-        QuantityMeasurementApp.Length cm2 = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.CENTIMETERS);
-        assertEquals(cm1, cm2);
+    public void testConversion_YardsToInches() {
+        double result = QuantityMeasurementApp.convert(1.0, QuantityMeasurementApp.LengthUnit.YARDS, QuantityMeasurementApp.LengthUnit.INCHES);
+        assertEquals(36.0, result, delta);
     }
 
     @Test
-    public void testEquality_CmToInches_EquivalentValue() {
-        QuantityMeasurementApp.Length cm = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.CENTIMETERS);
-        QuantityMeasurementApp.Length inch = new QuantityMeasurementApp.Length(0.393701, QuantityMeasurementApp.LengthUnit.INCHES);
-        assertEquals(cm, inch);
+    public void testConversion_CentimetersToInches() {
+        double result = QuantityMeasurementApp.convert(1.0, QuantityMeasurementApp.LengthUnit.CENTIMETERS, QuantityMeasurementApp.LengthUnit.INCHES);
+        assertEquals(0.393701, result, delta);
     }
 
     @Test
-    public void testEquality_MultiUnit_TransitiveProperty() {
-        QuantityMeasurementApp.Length yard = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.YARDS);
-        QuantityMeasurementApp.Length feet = new QuantityMeasurementApp.Length(3.0, QuantityMeasurementApp.LengthUnit.FEET);
-        QuantityMeasurementApp.Length inch = new QuantityMeasurementApp.Length(36.0, QuantityMeasurementApp.LengthUnit.INCHES);
+    public void testConversion_ZeroValue() {
+        double result = QuantityMeasurementApp.convert(0.0, QuantityMeasurementApp.LengthUnit.FEET, QuantityMeasurementApp.LengthUnit.YARDS);
+        assertEquals(0.0, result, delta);
+    }
 
-        assertEquals(yard, feet);
+    @Test
+    public void testConversion_InvalidValue_ThrowsException() {
+        assertThrows(IllegalArgumentException.class, () -> {
+            QuantityMeasurementApp.convert(Double.NaN, QuantityMeasurementApp.LengthUnit.FEET, QuantityMeasurementApp.LengthUnit.INCHES);
+        });
+    }
+
+    @Test
+    public void testEquality_FeetToInches_EquivalentValue() {
+        QuantityMeasurementApp.Length feet = new QuantityMeasurementApp.Length(1.0, QuantityMeasurementApp.LengthUnit.FEET);
+        QuantityMeasurementApp.Length inch = new QuantityMeasurementApp.Length(12.0, QuantityMeasurementApp.LengthUnit.INCHES);
         assertEquals(feet, inch);
-        assertEquals(yard, inch);
     }
 }
