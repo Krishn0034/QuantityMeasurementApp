@@ -43,3 +43,19 @@ public class QuantityWeight {
         return String.format("%.2f %s", value, unit);
     }
 }
+public Quantity<U> subtract(Quantity<U> other) {
+    return subtract(other, this.unit);
+}
+
+public Quantity<U> subtract(Quantity<U> other, U targetUnit) {
+    validateSameCategory(other);
+    double diffInBase = this.unit.convertToBaseUnit(this.value) -
+            other.unit.convertToBaseUnit(other.value);
+    return new Quantity<>(targetUnit.convertFromBaseUnit(diffInBase), targetUnit);
+}
+public double divide(Quantity<U> other) {
+    validateSameCategory(other);
+    if (other.value == 0) throw new ArithmeticException("Division by zero");
+    return this.unit.convertToBaseUnit(this.value) /
+            other.unit.convertToBaseUnit(other.value);
+}
