@@ -1,4 +1,6 @@
-public enum LengthUnit {
+import com.apps.quantitymeasurement.IMeasurable;
+
+public enum LengthUnit implements IMeasurable {
     FEET(12.0),
     INCHES(1.0),
     YARDS(36.0),

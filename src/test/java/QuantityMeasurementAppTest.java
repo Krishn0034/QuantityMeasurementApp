@@ -1,49 +1,30 @@
-package com.apps.quantitymeasurement;
+@Test
+public void testVolumeEquality_LitreToMillilitre() {
+    Quantity<VolumeUnit> litre = new Quantity<>(1.0, VolumeUnit.LITRE);
+    Quantity<VolumeUnit> ml = new Quantity<>(1000.0, VolumeUnit.MILLILITRE);
+    assertEquals(litre, ml); // 1 L == 1000 mL
+}
 
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+@Test
+public void testVolumeEquality_LitreToGallon() {
+    Quantity<VolumeUnit> litre = new Quantity<>(3.78541, VolumeUnit.LITRE);
+    Quantity<VolumeUnit> gallon = new Quantity<>(1.0, VolumeUnit.GALLON);
+    assertEquals(litre, gallon); // 3.78541 L == 1 Gallon
+}
 
-public class QuantityMeasurementAppTest {
+@Test
+public void testVolumeAddition_LitreAndMillilitre() {
+    Quantity<VolumeUnit> litre = new Quantity<>(1.0, VolumeUnit.LITRE);
+    Quantity<VolumeUnit> ml = new Quantity<>(1000.0, VolumeUnit.MILLILITRE);
+    // Result should be 2.0 Litres
+    Quantity<VolumeUnit> result = litre.add(ml, VolumeUnit.LITRE);
+    assertEquals(new Quantity<>(2.0, VolumeUnit.LITRE), result);
+}
 
-    @Test
-    public void testLength() {
-        // Use LengthUnit directly, NOT QuantityMeasurementApp.LengthUnit
-        Object LengthUnit;
-        QuantityMeasurementApp.Length feet = new QuantityMeasurementApp.Length(1.0, LengthUnit.FEET);
-        assertNotNull(feet);
-    }
-
-    @Test
-    public void testWeightEquality_KilogramsToGrams() {
-        QuantityWeight kg = new QuantityWeight(1.0, WeightUnit.KILOGRAM);
-        QuantityWeight grams = new QuantityWeight(1000.0, WeightUnit.GRAM);
-        assertEquals(kg, grams);
-    }
-
-    @Test
-    public void testWeightConversion_PoundToKilogram() {
-        QuantityWeight pound = new QuantityWeight(1.0, WeightUnit.POUND);
-        QuantityWeight result = pound.convertTo(WeightUnit.KILOGRAM);
-        // 1 lb ≈ 0.453592 kg
-        assertEquals(new QuantityWeight(0.453592, WeightUnit.KILOGRAM), result);
-    }
-
-    @Test
-    public void testWeightAddition_MixedUnits() {
-        QuantityWeight kg = new QuantityWeight(1.0, WeightUnit.KILOGRAM);
-        QuantityWeight gram = new QuantityWeight(500.0, WeightUnit.GRAM);
-        // 1kg + 0.5kg = 1.5kg
-        QuantityWeight result = kg.add(gram, WeightUnit.KILOGRAM);
-        assertEquals(new QuantityWeight(1.5, WeightUnit.KILOGRAM), result);
-    }
-
-    @Test
-    public void testWeightIncompatibilityWithLength() {
-        QuantityWeight kg = new QuantityWeight(1.0, WeightUnit.KILOGRAM);
-        Object LengthUnit = new Object();
-        QuantityMeasurementApp.Length feet;
-        feet = new QuantityMeasurementApp.Length(1.0, LengthUnit.FEET);
-        // Weight class != Length class, so they are not equal
-        assertNotEquals(kg, feet);
-    }
+@Test
+public void testIncompatibility_VolumeVsLength() {
+    Quantity<VolumeUnit> volume = new Quantity<>(1.0, VolumeUnit.LITRE);
+    Quantity<LengthUnit> length = new Quantity<>(1.0, LengthUnit.FEET);
+    // Comparison should return false due to category mismatch
+    assertNotEquals(volume, length);
 }
